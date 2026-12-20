@@ -13,6 +13,10 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - name: Generate keystore
+        run: |
+          keytool -genkeypair -v -keystore "$HOME/uzbekingvpn.jks" -alias uzbekingvpn -keyalg RSA -keysize 3072 -validity 10000 -storepass android -keypass android -dname "CN=UzbekingVPN"
+          printf "storeFile=%s/uzbekingvpn.jks\nstorePassword=android\nkeyAlias=uzbekingvpn\nkeyPassword=android\n" "$HOME" > android/key.properties
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
